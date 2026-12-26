@@ -11,6 +11,10 @@
     <button class="paper">paper</button>
     <button class="scissors">scissors</button>
 
+    <div></div>
+
+
+
 <script>
 
         function getComputerChoise() {
@@ -28,39 +32,49 @@
         let humanScore = 0;
         let computerScore = 0;
 
+        function printText(message) {
+            const div = document.querySelector("div");
+            const textElement = document.createElement("p");
+            textElement.textContent = message
+            div.appendChild(textElement);
+        }
+
 
         function playRound(humanChoice, computerChoice) {
             if (humanChoice === "rock" && computerChoice === "scissors") {
-                console.log("human wins! rock beats scissors");
+                printText("human wins");
                 humanScore++;
             }
             else if (humanChoice === "paper" && computerChoice === "rock") {
-                console.log("human wins! paper beats rock");
+                printText("human wins");
                 humanScore++;
             }
             else if (humanChoice === "scissors" && computerChoice === "paper") {
-                console.log("human wins! scissors beats paper");
+                printText("human wins");
                 humanScore++;
             }
             else if (humanChoice === "rock" && computerChoice === "rock") {
-                console.log("Draw! rock to rock");
+                printText("draw");
+                div.appendChild(textElement);
             }
             else if (humanChoice === "paper" && computerChoice === "paper") {
-                console.log("Draw! paper to paper");
+                printText("draw");
+                div.appendChild(textElement);
             }
             else if (humanChoice === "scissors" && computerChoice === "scissors") {
-                console.log("Draw! scissors to scissors");
+                printText("draw");
+                div.appendChild(textElement);
             }
             else if (humanChoice === "rock" && computerChoice === "paper") {
-                console.log("computer wins! paper beats rock");
+                printText("computer wins");
                 computerScore++;
             }
             else if (humanChoice === "paper" && computerChoice === "scissors") {
-                console.log("computer wins! scissors beats paper");
+                printText("computer wins");
                 computerScore++;
             }
             else if (humanChoice === "scissors" && computerChoice === "rock") {
-                console.log("computer wins! rock beats scissors");
+                printText("computer wins");
                 computerScore++;
             }
         } 
