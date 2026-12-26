@@ -6,88 +6,130 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <div class="score" style="display: flex; gap: 10px;">
+        <p>human score is: <span class="hScore">0</span></p>
+        <p>computer score is: <span class="cScore">0</span></p>
+    </div>
+
     <button class="rock">rock</button>
     <button class="paper">paper</button>
     <button class="scissors">scissors</button>
 
-    <div></div>
+    <div class="outcome"></div>
 
 
 
 <script>
 
-        function getComputerChoise() {
-            let guess = Math.floor(Math.random() * 100);
-            if(guess <= 33) return "rock";
-            else if (guess <= 66) return "paper";
-            else return "scissors";
+    let humanScore = 0;
+    let computerScore = 0;
+
+
+    function getComputerChoise() {
+        let guess = Math.floor(Math.random() * 100);
+        if(guess <= 33) return "rock";
+        else if (guess <= 66) return "paper";
+        else return "scissors";
+    }
+
+    function getHumanChoise() {
+        let  choice = prompt("rock, paper or scissors : ");
+        return choice.toLowerCase();
+    }
+
+    
+
+    function printText(message) {
+        const outcome = document.querySelector(".outcome");
+        const textElement = document.createElement("p");
+        textElement.textContent = message
+        outcome.appendChild(textElement);
+    }
+
+
+    const hScore = document.querySelector(".hScore");
+    const cScore = document.querySelector(".cScore");
+
+
+
+    function playRound(humanChoice, computerChoice) {
+        if (humanChoice === "rock" && computerChoice === "scissors") {
+            printText("human wins");
+            humanScore++;
+            hScore.textContent = humanScore;
+            
+        }
+        else if (humanChoice === "paper" && computerChoice === "rock") {
+            printText("human wins");
+            humanScore++;
+            hScore.textContent = humanScore;
+        }
+        else if (humanChoice === "scissors" && computerChoice === "paper") {
+            printText("human wins");
+            humanScore++;
+            hScore.textContent = humanScore;
+        }
+        else if (humanChoice === "rock" && computerChoice === "rock") {
+            printText("draw");
+        }
+        else if (humanChoice === "paper" && computerChoice === "paper") {
+            printText("draw");
+        }
+        else if (humanChoice === "scissors" && computerChoice === "scissors") {
+            printText("draw");
+        }
+        else if (humanChoice === "rock" && computerChoice === "paper") {
+            printText("computer wins");
+            computerScore++;
+            cScore.textContent = computerScore;
+        }
+        else if (humanChoice === "paper" && computerChoice === "scissors") {
+            printText("computer wins");
+            computerScore++;
+            cScore.textContent = computerScore;
+        }
+        else if (humanChoice === "scissors" && computerChoice === "rock") {
+            printText("computer wins");
+            computerScore++;
+            cScore.textContent = computerScore;
+
         }
 
-        function getHumanChoise() {
-            let  choice = prompt("rock, paper or scissors : ");
-            return choice.toLowerCase();
+         if(humanScore === 5) {
+        const outcome = document.querySelector(".outcome");
+        const result = document.createElement("h1");
+        result.textContent = "Human is the final WINNER!"
+        outcome.appendChild(result);
+        humanScore = 0;
+        computerScore = 0;
+        hScore.textContent = 0;
+        cScore.textContent = 0;
         }
 
-        let humanScore = 0;
-        let computerScore = 0;
-
-        function printText(message) {
-            const div = document.querySelector("div");
-            const textElement = document.createElement("p");
-            textElement.textContent = message
-            div.appendChild(textElement);
+        if(computerScore === 5) {
+            const outcome = document.querySelector(".outcome");
+            const result = document.createElement("h1");
+            result.textContent = "Computer is the final WINNER!"
+            outcome.appendChild(result);
+            humanScore = 0;
+            computerScore = 0;
+            hScore.textContent = 0;
+            cScore.textContent = 0;
         }
+    } 
 
 
-        function playRound(humanChoice, computerChoice) {
-            if (humanChoice === "rock" && computerChoice === "scissors") {
-                printText("human wins");
-                humanScore++;
-            }
-            else if (humanChoice === "paper" && computerChoice === "rock") {
-                printText("human wins");
-                humanScore++;
-            }
-            else if (humanChoice === "scissors" && computerChoice === "paper") {
-                printText("human wins");
-                humanScore++;
-            }
-            else if (humanChoice === "rock" && computerChoice === "rock") {
-                printText("draw");
-                div.appendChild(textElement);
-            }
-            else if (humanChoice === "paper" && computerChoice === "paper") {
-                printText("draw");
-                div.appendChild(textElement);
-            }
-            else if (humanChoice === "scissors" && computerChoice === "scissors") {
-                printText("draw");
-                div.appendChild(textElement);
-            }
-            else if (humanChoice === "rock" && computerChoice === "paper") {
-                printText("computer wins");
-                computerScore++;
-            }
-            else if (humanChoice === "paper" && computerChoice === "scissors") {
-                printText("computer wins");
-                computerScore++;
-            }
-            else if (humanChoice === "scissors" && computerChoice === "rock") {
-                printText("computer wins");
-                computerScore++;
-            }
-        } 
+    const rock = document.querySelector(".rock");
+    rock.addEventListener("click", () => playRound("rock", getComputerChoise()));
+
+    const paper = document.querySelector(".paper");
+    paper.addEventListener("click", () => playRound("paper", getComputerChoise()));
+
+    const scissors = document.querySelector(".scissors");
+    scissors.addEventListener("click", () => playRound("scissors", getComputerChoise()));
 
 
-        const rock = document.querySelector(".rock");
-        rock.addEventListener("click", () => playRound("rock", getComputerChoise()));
 
-        const paper = document.querySelector(".paper");
-        paper.addEventListener("click", () => playRound("paper", getComputerChoise()));
-
-        const scissors = document.querySelector(".scissors");
-        scissors.addEventListener("click", () => playRound("scissors", getComputerChoise()));
 
     
     </script>
