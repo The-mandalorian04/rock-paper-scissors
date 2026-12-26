@@ -23,21 +23,15 @@
 
     let humanScore = 0;
     let computerScore = 0;
-
+    let restartGame = false;
+    
 
     function getComputerChoise() {
         let guess = Math.floor(Math.random() * 100);
         if(guess <= 33) return "rock";
         else if (guess <= 66) return "paper";
         else return "scissors";
-    }
-
-    function getHumanChoise() {
-        let  choice = prompt("rock, paper or scissors : ");
-        return choice.toLowerCase();
-    }
-
-    
+    }  
 
     function printText(message) {
         const outcome = document.querySelector(".outcome");
@@ -46,13 +40,15 @@
         outcome.appendChild(textElement);
     }
 
-
     const hScore = document.querySelector(".hScore");
     const cScore = document.querySelector(".cScore");
 
-
-
     function playRound(humanChoice, computerChoice) {
+
+        if(restartGame) {
+            gameOver();
+        }
+        
         if (humanChoice === "rock" && computerChoice === "scissors") {
             printText("human wins");
             humanScore++;
@@ -96,28 +92,20 @@
         }
 
          if(humanScore === 5) {
-        const outcome = document.querySelector(".outcome");
-        const result = document.createElement("h1");
-        result.textContent = "Human is the final WINNER!"
-        outcome.appendChild(result);
-        humanScore = 0;
-        computerScore = 0;
-        hScore.textContent = 0;
-        cScore.textContent = 0;
+            const outcome = document.querySelector(".outcome");
+            const result = document.createElement("h1");
+            result.textContent = "Human is the final WINNER!"
+            outcome.appendChild(result);
+            restartGame = true;
         }
-
-        if(computerScore === 5) {
+        else if(computerScore === 5) {
             const outcome = document.querySelector(".outcome");
             const result = document.createElement("h1");
             result.textContent = "Computer is the final WINNER!"
             outcome.appendChild(result);
-            humanScore = 0;
-            computerScore = 0;
-            hScore.textContent = 0;
-            cScore.textContent = 0;
+            restartGame = true;
         }
     } 
-
 
     const rock = document.querySelector(".rock");
     rock.addEventListener("click", () => playRound("rock", getComputerChoise()));
@@ -128,10 +116,16 @@
     const scissors = document.querySelector(".scissors");
     scissors.addEventListener("click", () => playRound("scissors", getComputerChoise()));
 
+    function gameOver() {
+        humanScore = 0;
+        computerScore = 0;
+        hScore.textContent = 0;
+        cScore.textContent = 0;
+        const outcome = document.querySelector(".outcome");
+        outcome.replaceChildren();
+        restartGame = false;
+    }
 
-
-
-    
     </script>
 </body>
 </html>
